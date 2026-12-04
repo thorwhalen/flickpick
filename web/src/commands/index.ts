@@ -64,8 +64,52 @@ export function buildCommands(deps: CommandDeps): AnyCommandRecord[] {
   const state = () => store.getState();
   const artifacts = () => data.getState().artifacts;
   const ratingList = () => Object.values(state().ratings);
+  /** imdb_ids with an enrichment run in progress. Claimed synchronously, before any await: the store's `loading` is set only after one. */
+  const enriching = new Set<string>();
 
   // ------------------------------------------------------------------ helpers (closures over deps)
+
+  /** One TMDB enrichment run for a title (the command wraps it in the in-flight guard). */
+  async function enrich(imdb_id: string, force: boolean): Promise<Result<{ status: EnrichStatus }>> {
+    const { tmdbApiKey, region } = state().settings;
+    if (!tmdbApiKey) return ok({ status: 'no_key' });
+    const current = state().enrichment[imdb_id];
+    if (current?.status === 'loading') return ok({ status: 'in_flight' });
+    const now = deps.now();
+    if (!force && current?.status === 'ready' && current.data && isFresh(current.data, { now, region })) {
+      return ok({ status: 'cached' });
+    }
+    const set = (entry: (typeof current) & object) =>
+      store.setState((s) => {
+        s.enrichment[imdb_id] = entry;
+      });
+    if (!force) {
+      const stored = await providers.enrichment.getOne(imdb_id).catch(() => null);
+      const parsed = stored ? EnrichmentSchema.safeParse(stored) : null;
+      if (parsed?.success && isFresh(parsed.data, { now, region })) {
+        set({ status: 'ready', data: parsed.data, error: null });
+        return ok({ status: 'cached' });
+      }
+    }
+    set({ status: 'loading', data: current?.data ?? null, error: null });
+    try {
+      // seam candidate: the enrichment provider. Only TMDB exists; Movie of the Night or
+      // MDBList would be a second module behind one argument (docs/architecture.md).
+      const enrichment = await fetchEnrichment(imdb_id, {
+        apiKey: tmdbApiKey,
+        region,
+        tmdbId: catalogRow(imdb_id)?.tmdb_id ?? null,
+        fetchJson: deps.fetchJson,
+        now: deps.now,
+      });
+      await upsertRow(providers.enrichment, imdb_id, enrichment);
+      set({ status: 'ready', data: enrichment, error: null });
+      return ok({ status: 'fetched' });
+    } catch (e) {
+      set({ status: 'error', data: null, error: errorMessage(e) });
+      return err('tmdb_failed', errorMessage(e));
+    }
+  }
 
   /** Read stored settings and ratings once. Invalid stored values decay to the defaults. */
   async function hydrate(): Promise<void> {
@@ -528,43 +572,12 @@ export function buildCommands(deps: CommandDeps): AnyCommandRecord[] {
       category: 'Movie',
       params: z.object({ imdb_id: ImdbId, force: z.boolean().default(false) }),
       execute: async ({ imdb_id, force }): Promise<Result<{ status: EnrichStatus }>> => {
-        const { tmdbApiKey, region } = state().settings;
-        if (!tmdbApiKey) return ok({ status: 'no_key' });
-        const current = state().enrichment[imdb_id];
-        if (current?.status === 'loading') return ok({ status: 'in_flight' });
-        const now = deps.now();
-        if (!force && current?.status === 'ready' && current.data && isFresh(current.data, { now, region })) {
-          return ok({ status: 'cached' });
-        }
-        const set = (entry: (typeof current) & object) =>
-          store.setState((s) => {
-            s.enrichment[imdb_id] = entry;
-          });
-        if (!force) {
-          const stored = await providers.enrichment.getOne(imdb_id).catch(() => null);
-          const parsed = stored ? EnrichmentSchema.safeParse(stored) : null;
-          if (parsed?.success && isFresh(parsed.data, { now, region })) {
-            set({ status: 'ready', data: parsed.data, error: null });
-            return ok({ status: 'cached' });
-          }
-        }
-        set({ status: 'loading', data: current?.data ?? null, error: null });
+        if (enriching.has(imdb_id)) return ok({ status: 'in_flight' });
+        enriching.add(imdb_id);
         try {
-          // seam candidate: the enrichment provider. Only TMDB exists; Movie of the Night or
-          // MDBList would be a second module behind one argument (docs/architecture.md).
-          const enrichment = await fetchEnrichment(imdb_id, {
-            apiKey: tmdbApiKey,
-            region,
-            tmdbId: catalogRow(imdb_id)?.tmdb_id ?? null,
-            fetchJson: deps.fetchJson,
-            now: deps.now,
-          });
-          await upsertRow(providers.enrichment, imdb_id, enrichment);
-          set({ status: 'ready', data: enrichment, error: null });
-          return ok({ status: 'fetched' });
-        } catch (e) {
-          set({ status: 'error', data: null, error: errorMessage(e) });
-          return err('tmdb_failed', errorMessage(e));
+          return await enrich(imdb_id, force);
+        } finally {
+          enriching.delete(imdb_id);
         }
       },
     }),

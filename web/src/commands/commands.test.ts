@@ -209,6 +209,30 @@ describe('commands', () => {
     expect(deps.fetchJson).not.toHaveBeenCalled();
   });
 
+  it('concurrent enrichMovie calls for one title make one TMDB request chain', async () => {
+    const fetchJson = vi.fn(async (url: string) =>
+      url.includes('/find/') ? { movie_results: [{ id: 7 }] } : { id: 7, 'watch/providers': { results: {} } },
+    );
+    const { dispatch, deps } = await (async () => {
+      const services = await makeTestServices({ fetchJson: fetchJson as never });
+      await services.dispatch(CMD.load);
+      await services.dispatch(CMD.setSetting, { key: 'tmdbApiKey', value: 'k' });
+      return services;
+    })();
+    const results = await Promise.all(
+      Array.from({ length: 6 }, () => dispatch<{ status: string }>(CMD.enrichMovie, { imdb_id: 'tt0114369' })),
+    );
+    const statuses = results.map((r) => (r.ok ? r.value.status : 'err')).sort();
+    expect(statuses.filter((s) => s === 'fetched')).toHaveLength(1);
+    expect(statuses.filter((s) => s === 'in_flight')).toHaveLength(5);
+    const callsAfterOne = fetchJson.mock.calls.length;
+    // the guard is released afterwards: a forced refresh runs again
+    const again = await dispatch<{ status: string }>(CMD.enrichMovie, { imdb_id: 'tt0114369', force: true });
+    expect(again.ok && again.value.status).toBe('fetched');
+    expect(fetchJson.mock.calls.length).toBeGreaterThan(callsAfterOne);
+    expect(deps.store.getState().enrichment['tt0114369']?.status).toBe('ready');
+  });
+
   it('evaluate runs the hold-out evaluation on imported ratings', async () => {
     const { dispatch, deps } = await loaded();
     await dispatch(CMD.importRatings, { csv: readExampleCsv() });
