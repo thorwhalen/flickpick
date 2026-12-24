@@ -257,20 +257,19 @@ export function buildCommands(deps: CommandDeps): AnyCommandRecord[] {
     const { embeddingEnabled } = state().settings;
     if (form.mood && !embeddingEnabled) warnings.push('Mood search is off in Settings, so the mood was not used.');
     try {
-      const items = await coreRecommend(a, ratingList(), queryFromForm(form, { useMood: embeddingEnabled }), {
+      // Titles marked "not interested" are no candidates, so the list still has as many as were asked for.
+      const exclude_ids = Object.values(state().lists).filter((e) => e.list === 'not_interested').map((e) => e.item_id);
+      const items = await coreRecommend(a, ratingList(), { ...queryFromForm(form, { useMood: embeddingEnabled }), exclude_ids }, {
         embedQuery: embedQueryFor(a),
         onWarning: (w) => warnings.push(w),
       });
       if (state().recs.requestId !== requestId) return ok({ stale: true, items });
-      // Titles marked "not interested" are left out of what is recommended.
-      const lists = state().lists;
-      const wanted = items.filter((i) => lists[i.item_id]?.list !== 'not_interested');
       store.setState((s) => {
         s.recs.status = 'ready';
-        s.recs.items = wanted;
+        s.recs.items = items;
         s.recs.warnings = warnings;
       });
-      return ok({ stale: false, items: wanted });
+      return ok({ stale: false, items });
     } catch (e) {
       if (state().recs.requestId === requestId) {
         store.setState((s) => {
