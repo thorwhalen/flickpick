@@ -183,7 +183,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Fusion weights of the percentile-ranked components.
 
-### flickpick.agreement(ratings, catalog, , min_points=3)
+### flickpick.agreement(ratings, catalog, `*`, min_points=3)
 
 Pearson, Spearman (average ranks) and the OLS line of the user’s score on
 `mean_rating`, over the rated catalogue items that have one.
@@ -195,7 +195,7 @@ is `nan`, and so is any that is undefined for lack of spread. The TypeScript
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### flickpick.build_artifacts(ml, , n_items=10000, topk=100, lam=500.0, like_threshold=70.0, embeddings=True, embedding_model='BAAI/bge-small-en-v1.5', embed=None, max_tags=50)
+### flickpick.build_artifacts(ml, `*`, n_items=10000, topk=100, lam=500.0, like_threshold=70.0, embeddings=True, embedding_model='BAAI/bge-small-en-v1.5', embed=None, max_tags=50)
 
 Build an in-memory artifact set from MovieLens tables.
 
@@ -205,7 +205,7 @@ which is `embed_texts` with `embedding_model`.
 * **Return type:**
   [`Artifacts`](flickpick.artifacts.html.md#flickpick.artifacts.Artifacts)
 
-### flickpick.cross_validated_fit(ratings, catalog, , folds=5, seed=0)
+### flickpick.cross_validated_fit(ratings, catalog, `*`, folds=5, seed=0)
 
 K-fold RMSE/MAE of a linear fit on `mean_rating` vs the user-mean baseline.
 
@@ -247,7 +247,7 @@ query time.
 * **Return type:**
   `ndarray`
 
-### flickpick.fit_ease(X, , lam=500.0, topk=100, n_items=10000)
+### flickpick.fit_ease(X, `*`, lam=500.0, topk=100, n_items=10000)
 
 Fit sparse EASE on X restricted to its `n_items` most-rated columns (None: all).
 
@@ -303,7 +303,7 @@ Letterboxd `ratings.csv` -> ratings (unrated rows are skipped).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Rating`](flickpick.ratings.html.md#flickpick.ratings.Rating)]
 
-### flickpick.parse_movielens(csv_text, , user_id=None)
+### flickpick.parse_movielens(csv_text, `*`, user_id=None)
 
 MovieLens `ratings.csv` -> ratings of one user.
 
@@ -314,7 +314,7 @@ is optional; a file holding several users needs `user_id`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Rating`](flickpick.ratings.html.md#flickpick.ratings.Rating)]
 
-### flickpick.parse_ratings(csv_text, , format=None)
+### flickpick.parse_ratings(csv_text, `*`, format=None)
 
 Parse `csv_text` with the parser for `format` (detected when None).
 
@@ -340,7 +340,7 @@ Load and validate the artifact set in directory `source`.
 * **Return type:**
   [`Artifacts`](flickpick.artifacts.html.md#flickpick.artifacts.Artifacts)
 
-### flickpick.read_ratings(path, , format=None, encoding='utf-8')
+### flickpick.read_ratings(path, `*`, format=None, encoding='utf-8')
 
 Read and parse a ratings CSV file.
 
@@ -379,7 +379,7 @@ Cosine similarity `float32[n_items]` of every item to the query embedding.
 * **Return type:**
   `ndarray`
 
-### flickpick.sparsify_topk(B, , topk=100)
+### flickpick.sparsify_topk(B, `*`, topk=100)
 
 Keep each row’s `topk` largest positive weights, sorted descending, as CSR.
 

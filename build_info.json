@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T20:25:06Z",
+  "built_at": "2026-12-24T02:15:27Z",
   "package": {
     "name": "flickpick",
-    "version": "0.0.15",
+    "version": "0.0.16",
     "display_name": "flickpick",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "4c2de4bf4ec4e9df7f54baf6741d503fb06f5109",
-    "short_commit": "4c2de4b",
+    "commit": "a99e3f23e5b836b6884b02af04f32c37fb668013",
+    "short_commit": "a99e3f2",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/flickpick",
-    "commit_url": "https://github.com/thorwhalen/flickpick/commit/4c2de4bf4ec4e9df7f54baf6741d503fb06f5109",
+    "commit_url": "https://github.com/thorwhalen/flickpick/commit/a99e3f23e5b836b6884b02af04f32c37fb668013",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/flickpick",
-    "sha": "4c2de4bf4ec4e9df7f54baf6741d503fb06f5109",
+    "sha": "a99e3f23e5b836b6884b02af04f32c37fb668013",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45258847708",
-    "run_url": "https://github.com/thorwhalen/flickpick/actions/runs/45258847708",
+    "run_id": "51489514847",
+    "run_url": "https://github.com/thorwhalen/flickpick/actions/runs/51489514847",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.25",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.15",
-    "relation": "same",
+    "latest": "0.0.17",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/flickpick && cd flickpick\ngit checkout 4c2de4bf4ec4e9df7f54baf6741d503fb06f5109\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/flickpick && cd flickpick\ngit checkout a99e3f23e5b836b6884b02af04f32c37fb668013\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.0.16) is behind the latest release on PyPI (0.0.17): `pip install flickpick` gives newer code than these docs describe."
+    ]
   }
 }

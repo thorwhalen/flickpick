@@ -36,7 +36,7 @@ The dense EASE weight matrix B for a (sparse or dense) binary matrix X.
 * **Return type:**
   `ndarray`
 
-### flickpick.ease.fit_ease(X, , lam=500.0, topk=100, n_items=10000)
+### flickpick.ease.fit_ease(X, `*`, lam=500.0, topk=100, n_items=10000)
 
 Fit sparse EASE on X restricted to its `n_items` most-rated columns (None: all).
 
@@ -46,7 +46,7 @@ column index of each kept item (row `r` of `cf` is column `item_cols[r]`).
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`CF`](flickpick.artifacts.html.md#flickpick.artifacts.CF), `ndarray`]
 
-### flickpick.ease.most_rated_items(X, , n_items=10000)
+### flickpick.ease.most_rated_items(X, `*`, n_items=10000)
 
 Column indices of the `n_items` columns of `X` with most nonzeros.
 
@@ -55,7 +55,7 @@ Ties are broken by column index, so the result is deterministic.
 * **Return type:**
   `ndarray`
 
-### flickpick.ease.sparsify_topk(B, , topk=100)
+### flickpick.ease.sparsify_topk(B, `*`, topk=100)
 
 Keep each row’s `topk` largest positive weights, sorted descending, as CSR.
 

@@ -78,7 +78,7 @@ Letterboxd `ratings.csv` -> ratings (unrated rows are skipped).
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Rating`](flickpick.ratings.html.md#flickpick.ratings.Rating)]
 
-### flickpick.importers.parse_movielens(csv_text, , user_id=None)
+### flickpick.importers.parse_movielens(csv_text, `*`, user_id=None)
 
 MovieLens `ratings.csv` -> ratings of one user.
 
@@ -89,14 +89,14 @@ is optional; a file holding several users needs `user_id`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Rating`](flickpick.ratings.html.md#flickpick.ratings.Rating)]
 
-### flickpick.importers.parse_ratings(csv_text, , format=None)
+### flickpick.importers.parse_ratings(csv_text, `*`, format=None)
 
 Parse `csv_text` with the parser for `format` (detected when None).
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Rating`](flickpick.ratings.html.md#flickpick.ratings.Rating)]
 
-### flickpick.importers.read_ratings(path, , format=None, encoding='utf-8')
+### flickpick.importers.read_ratings(path, `*`, format=None, encoding='utf-8')
 
 Read and parse a ratings CSV file.
 

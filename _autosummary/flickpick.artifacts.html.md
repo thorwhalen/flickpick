@@ -84,7 +84,7 @@ The sparsified EASE item-item matrix B in CSR form (rows = source items).
 
 The same matrix as a `scipy.sparse.csr_matrix` of shape (n, n).
 
-### flickpick.artifacts.mk_manifest(, name, n_items, sources, cf, embedding=None, built_at=None)
+### flickpick.artifacts.mk_manifest(`*`, name, n_items, sources, cf, embedding=None, built_at=None)
 
 A manifest without `files` (`write_artifacts` fills that in).
 

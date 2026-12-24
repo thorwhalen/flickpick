@@ -40,7 +40,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 A command line that cannot run (a missing option): exit 2, as the Node CLI.
 
-### flickpick.tools.build(out=None, , sample=False, topk=100, n_items=10000, embeddings=True)
+### flickpick.tools.build(out=None, `*`, sample=False, topk=100, n_items=10000, embeddings=True)
 
 Build an artifact set from MovieLens (ml-32m, or ml-latest-small with –sample).
 
@@ -49,7 +49,7 @@ Writes to `out` (default: the data home). Returns a summary of what was built.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### flickpick.tools.cli_egress(result, , out=None, err=None)
+### flickpick.tools.cli_egress(result, `*`, out=None, err=None)
 
 Print a list one item per line, a string as is, anything else as JSON (with
 `NaN` written as `null`).
@@ -57,21 +57,21 @@ Print a list one item per line, a string as is, anything else as JSON (with
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### flickpick.tools.default_artifacts_dir(, sample=False)
+### flickpick.tools.default_artifacts_dir(`*`, sample=False)
 
 Where `build` writes by default: `<data home>/artifacts/<dataset>`.
 
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### flickpick.tools.evaluate(artifacts=None, ratings=None, , folds=5, k=10, seed=0)
+### flickpick.tools.evaluate(artifacts=None, ratings=None, `*`, folds=5, k=10, seed=0)
 
 Personal benchmark: k-fold holdout metrics, agreement and a cross-validated fit.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### flickpick.tools.recommend(artifacts=None, ratings=None, , mood=None, include_genres=None, exclude_genres=None, year_min=None, year_max=None, k=10, json=False)
+### flickpick.tools.recommend(artifacts=None, ratings=None, `*`, mood=None, include_genres=None, exclude_genres=None, year_min=None, year_max=None, k=10, json=False)
 
 Recommend `k` unrated films for the ratings in a CSV (any supported export).
 

@@ -16,21 +16,21 @@ sentence-transformers adapter when `ef` is importable, else through
 | [`get_encoder`](#flickpick.embedding.get_encoder)([model, batch_size])               | A batch text encoder `texts -> array(n, dim)` for `model` (cached).   |
 | [`l2_normalise`](#flickpick.embedding.l2_normalise)(x)                                | Rows of `x` scaled to unit L2 norm (zero rows stay zero), as float32. |
 
-### flickpick.embedding.embed_texts(texts, , model='BAAI/bge-small-en-v1.5', prefix='')
+### flickpick.embedding.embed_texts(texts, `*`, model='BAAI/bge-small-en-v1.5', prefix='')
 
 L2-normalised float32 embeddings of `prefix + text` for each text.
 
 * **Return type:**
   `ndarray`
 
-### flickpick.embedding.embedding_spec(, model='BAAI/bge-small-en-v1.5', dim=384, query_prefix='')
+### flickpick.embedding.embedding_spec(`*`, model='BAAI/bge-small-en-v1.5', dim=384, query_prefix='')
 
 The manifest `embedding` entry for vectors of `semantic_text`.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### flickpick.embedding.get_encoder(model='BAAI/bge-small-en-v1.5', , batch_size=64)
+### flickpick.embedding.get_encoder(model='BAAI/bge-small-en-v1.5', `*`, batch_size=64)
 
 A batch text encoder `texts -> array(n, dim)` for `model` (cached).
 

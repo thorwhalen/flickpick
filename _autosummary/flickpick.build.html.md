@@ -20,7 +20,7 @@ above `like_threshold` (on the 0-100 scale; 70 = 3.5 stars), binarised.
 | [`parse_genres`](#flickpick.build.parse_genres)(text)                                   | `"Action|Sci-Fi"` -> `["Action", "Sci-Fi"]`; `"(no genres listed)"` -> [].     |
 | [`select_items`](#flickpick.build.select_items)(ml, \*, n_items)                        | One row per CF item (movieId, imdbId, tmdbId, title, genres, n_ratings, mean). |
 
-### flickpick.build.build_artifacts(ml, , n_items=10000, topk=100, lam=500.0, like_threshold=70.0, embeddings=True, embedding_model='BAAI/bge-small-en-v1.5', embed=None, max_tags=50)
+### flickpick.build.build_artifacts(ml, `*`, n_items=10000, topk=100, lam=500.0, like_threshold=70.0, embeddings=True, embedding_model='BAAI/bge-small-en-v1.5', embed=None, max_tags=50)
 
 Build an in-memory artifact set from MovieLens tables.
 
@@ -54,14 +54,14 @@ with their articles moved to the front too.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`int`](https://docs.python.org/3/builtins/functions.html#int) | [`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
-### flickpick.build.like_matrix(ratings, movie_ids, , like_threshold=70.0)
+### flickpick.build.like_matrix(ratings, movie_ids, `*`, like_threshold=70.0)
 
 Binary users x items matrix of likes, columns in the order of `movie_ids`.
 
 * **Return type:**
   `csr_matrix`
 
-### flickpick.build.movie_tags(tags, , max_tags=50)
+### flickpick.build.movie_tags(tags, `*`, max_tags=50)
 
 movieId -> its distinct user tags (lower-cased), most applied first.
 
@@ -75,7 +75,7 @@ movieId -> its distinct user tags (lower-cased), most applied first.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### flickpick.build.select_items(ml, , n_items)
+### flickpick.build.select_items(ml, `*`, n_items)
 
 One row per CF item (movieId, imdbId, tmdbId, title, genres, n_ratings, mean).
 

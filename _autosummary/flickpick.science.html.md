@@ -62,7 +62,7 @@ a k-fold split needs a training fold besides the held-out one (core contract, Sc
 
 the ranking metrics are at a cutoff of at least one item
 
-### flickpick.science.agreement(ratings, catalog, , min_points=3)
+### flickpick.science.agreement(ratings, catalog, `*`, min_points=3)
 
 Pearson, Spearman (average ranks) and the OLS line of the user’s score on
 `mean_rating`, over the rated catalogue items that have one.
@@ -74,7 +74,7 @@ is `nan`, and so is any that is undefined for lack of spread. The TypeScript
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### flickpick.science.bootstrap_ci(values, , n_boot=1000, level=0.95, seed=0)
+### flickpick.science.bootstrap_ci(values, `*`, n_boot=1000, level=0.95, seed=0)
 
 Percentile bootstrap interval of the mean of `values` (linear-interpolated
 quantiles; same draws as the TypeScript `bootstrapMeanCi`).
@@ -89,7 +89,7 @@ quantiles; same draws as the TypeScript `bootstrapMeanCi`).
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)
 
-### flickpick.science.cross_validated_fit(ratings, catalog, , folds=5, seed=0)
+### flickpick.science.cross_validated_fit(ratings, catalog, `*`, folds=5, seed=0)
 
 K-fold RMSE/MAE of a linear fit on `mean_rating` vs the user-mean baseline.
 
@@ -143,7 +143,7 @@ Seeded PRNG returning floats in `[0, 1)`; bit-identical to the TypeScript one.
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)[[], [`float`](https://docs.python.org/3/builtins/functions.html#float)]
 
-### flickpick.science.mulberry32_floats(seed, n, , start=0)
+### flickpick.science.mulberry32_floats(seed, n, `*`, start=0)
 
 Outputs `start .. start + n - 1` of [`mulberry32()`](#flickpick.science.mulberry32) (vectorised).
 

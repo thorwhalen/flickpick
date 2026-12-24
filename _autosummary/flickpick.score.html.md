@@ -77,7 +77,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Fusion weights of the percentile-ranked components.
 
-### flickpick.score.candidate_mask(artifacts, query, , exclude=())
+### flickpick.score.candidate_mask(artifacts, query, `*`, exclude=())
 
 Boolean mask of items that pass the query’s structured filters.
 

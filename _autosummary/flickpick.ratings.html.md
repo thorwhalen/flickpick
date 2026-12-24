@@ -75,7 +75,7 @@ Normalise an IMDb id given as `114369`, `'114369'` or `'tt0114369'`.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### flickpick.ratings.like_threshold(scores, , min_n=5, fallback=70.0)
+### flickpick.ratings.like_threshold(scores, `*`, min_n=5, fallback=70.0)
 
 The user’s median score, or `fallback` when they have fewer than `min_n`.
 

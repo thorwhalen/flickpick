@@ -38,14 +38,14 @@ The package’s data folder (`$FLICKPICK_DATA_HOME` or `~/.local/share/flickpick
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### flickpick.data.fetch_dataset(name='ml-latest-small', , cache_dir=None)
+### flickpick.data.fetch_dataset(name='ml-latest-small', `*`, cache_dir=None)
 
 Path to the cached zip of MovieLens dataset `name`, downloading it if needed.
 
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### flickpick.data.load_movielens(name='ml-latest-small', , cache_dir=None)
+### flickpick.data.load_movielens(name='ml-latest-small', `*`, cache_dir=None)
 
 Fetch (cached) and parse MovieLens dataset `name`.
 
@@ -66,7 +66,7 @@ Where downloaded source archives are cached.
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
 
-### flickpick.data.read_movielens(zip_path, , name=None)
+### flickpick.data.read_movielens(zip_path, `*`, name=None)
 
 Parse ratings, movies, links and tags out of a MovieLens zip.
 
