@@ -165,6 +165,21 @@ describe('commands', () => {
     expect(deps.store.getState().recs.items.map((r) => r.item_id)).not.toContain(shown[0]);
   });
 
+  it('marking titles Not interested one after the other never shortens the list', async () => {
+    const { dispatch, deps } = await loaded();
+    await dispatch(CMD.recommend, { k: 5 });
+    const shown = () => ids(deps.store.getState().recs.items);
+    const gone: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      gone.push(shown()[0]!);
+      await dispatch(CMD.setList, { item_id: gone[i]!, list: 'not_interested' });
+      expect(shown()).toHaveLength(5);
+      expect(shown().filter((id) => gone.includes(id))).toEqual([]);
+    }
+    await dispatch(CMD.setList, { item_id: gone[0]!, list: null }); // interested again
+    expect(shown()).toContain(gone[0]);
+  });
+
   it('a saved search is kept, removed, and put back exactly by its Undo', async () => {
     const { dispatch, deps } = await loaded();
     const form = { mood: 'quiet', include_genres: ['Drama'], exclude_genres: [], k: 10 };
